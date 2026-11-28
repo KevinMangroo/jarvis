@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1024, height=600, initial-scale=1">
+<title>JARVIS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-day">
+
+<!-- ===== Scene ===== -->
+<svg id="scene" viewBox="0 0 1024 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9ed4f1"/><stop offset="0.6" stop-color="#cfe9f3"/><stop offset="1" stop-color="#fdf0d5"/>
+    </linearGradient>
+    <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070e26"/><stop offset="0.65" stop-color="#15224a"/><stop offset="1" stop-color="#2b3567"/>
+    </linearGradient>
+    <radialGradient id="sunGlow"><stop offset="0" stop-color="#fff3c4" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="moonGlow"><stop offset="0" stop-color="#dfe8ff" stop-opacity="0.45"/><stop offset="1" stop-color="#dfe8ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="firefly"><stop offset="0" stop-color="#f6ffb0"/><stop offset="1" stop-color="#d8ff6a" stop-opacity="0"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="w0"/><stop offset="1" class="w1"/></linearGradient>
+    <linearGradient id="auroraGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7affc9" stop-opacity="0"/><stop offset="0.5" stop-color="#5dffb0" stop-opacity="0.5"/><stop offset="1" stop-color="#9a7cff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lampGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    <clipPath id="waterClip"><rect y="426" width="1024" height="174"/></clipPath>
+  </defs>
+
+  <rect class="sky-night" width="1024" height="600" fill="url(#skyNight)"/>
+  <rect class="sky-day" width="1024" height="600" fill="url(#skyDay)"/>
+  <g id="stars" class="night-only"></g>
+
+  <g id="sun" class="day-only">
+    <circle r="90" fill="url(#sunGlow)"/>
+    <circle r="34" fill="#ffe08f"/>
+  </g>
+  <g id="moon" class="night-only">
+    <circle r="95" fill="url(#moonGlow)"/>
+    <circle r="38" fill="#2a3560"/>
+    <path id="moonLit" fill="#eef2ff"/>
+  </g>
+
+  <g id="clouds"></g>
+  <g id="birds" class="day-only"></g>
+
+  <!-- Lakeside: everything above the waterline is in #land so the lake can mirror it -->
+  <g id="aurora" class="night-only">
+    <path d="M420,40 C500,120 440,200 540,300 L580,300 C480,200 540,120 460,40Z"/>
+    <path d="M540,30 C620,110 560,190 660,290 L700,290 C600,190 660,110 580,30Z"/>
+    <path d="M660,40 C740,120 680,200 780,300 L820,300 C720,200 780,120 700,40Z"/>
+    <path d="M780,50 C860,130 800,210 900,300 L940,300 C840,210 900,130 820,50Z"/>
+  </g>
+  <g id="land">
+    <path class="mtn mtn-far" d="M0,424 L120,300 L200,360 L330,236 L470,380 L560,322 L700,424Z"/>
+    <path class="mtn mtn-mid" d="M300,424 L460,282 L560,350 L690,226 L860,400 L940,342 L1024,384 L1024,424Z"/>
+    <path class="snow" d="M330,236 L362,268 L346,266 L330,280 L311,260Z M690,226 L724,260 L706,258 L690,272 L669,252Z M460,282 L478,300 L468,299 L460,306 L450,298Z"/>
+    <path class="mtn mtn-near" d="M0,424 C200,398 400,412 600,402 C800,394 900,412 1024,404 L1024,426 L0,426Z"/>
+    <g id="pines"></g>
+    <g id="cabin" transform="translate(872,412)">
+      <rect class="cabin-wall" x="-20" y="-20" width="40" height="22"/>
+      <path class="cabin-roof" d="M-25,-18 L0,-36 L25,-18Z"/>
+      <rect class="cabin-roof" x="8" y="-38" width="6" height="12"/>
+      <rect class="cabin-win" x="-12" y="-13" width="9" height="8"/>
+      <rect class="cabin-door" x="4" y="-12" width="8" height="14"/>
+    </g>
+  </g>
+  <g class="night-only"><circle cx="864" cy="403" r="30" fill="url(#lampGlow)" class="cabin-glow"/></g>
+  <g id="chimney"></g>
+
+  <rect class="water" y="424" width="1024" height="176" fill="url(#water)"/>
+  <g clip-path="url(#waterClip)">
+    <g class="reflect"><use href="#land" transform="translate(0,850) scale(1,-1)"/></g>
+  </g>
+  <g id="shimmer"></g>
+  <g id="sunStreak" class="day-only"></g>
+  <g id="moonStreak" class="night-only"></g>
+  <g class="night-only cabin-refl"><rect x="860" y="430" width="9" height="2.5"/><rect x="861" y="437" width="7" height="2"/><rect x="859" y="444" width="9" height="2"/></g>
+  <g id="ripples"></g>
+  <g id="boat"><g class="boat-bob" transform="translate(0,478)">
+    <path class="hull" d="M-30,0 L30,0 L22,10 L-22,10Z"/>
+    <path class="sail" d="M0,0 L0,-58 L26,-6Z"/><path class="sail2" d="M-3,-4 L-3,-50 L-24,-6Z"/>
+    <g class="night-only"><circle cx="4" cy="-8" r="12" fill="url(#lampGlow)"/><circle cx="4" cy="-8" r="2.5" fill="#ffe9a0"/></g>
+    <path class="wake" d="M-26,15 L26,15"/>
+  </g></g>
+  <g id="fireflies" class="night-only"></g>
+</svg>
+<div id="precip"></div>
+
+<div id="pages">
+<div class="page" id="page-home">
+<!-- ===== Left: time + weather ===== -->
+<section id="left">
+  <div id="clock">--:--</div>
+  <div id="date"></div>
+  <div id="sky-line"></div>
+  <div id="weather" class="glass">
+    <div id="wx-now"><span id="wx-icon"></span><span id="wx-temp">--°</span>
+      <div id="wx-desc"><div id="wx-cond">Loading weather</div><div id="wx-extra"></div></div>
+    </div>
+    <div id="wx-days"></div>
+  </div>
+  <div id="today" class="glass hidden"></div>
+</section>
+
+<!-- ===== Right: JARVIS bloom ===== -->
+<section id="right">
+  <button id="bloom" class="state-offline" aria-label="Talk to JARVIS">
+    <svg viewBox="-120 -120 240 240">
+      <defs>
+        <radialGradient id="petalGrad" cx="0.5" cy="0.85" r="0.9">
+          <stop offset="0" class="pg0"/><stop offset="1" class="pg1"/>
+        </radialGradient>
+        <radialGradient id="coreGrad"><stop offset="0" class="cg0"/><stop offset="1" class="cg1"/></radialGradient>
+      </defs>
+      <g class="ripples"><circle r="40"/><circle r="40"/><circle r="40"/></g>
+      <g class="halo"><circle r="70"/></g>
+      <g class="petals"></g>
+      <circle class="core" r="24" fill="url(#coreGrad)"/>
+    </svg>
+  </button>
+  <div id="status">Starting up</div>
+  <div id="exchange" class="glass hidden">
+    <div id="you"></div>
+    <div id="reply"></div>
+  </div>
+</section>
+</div>
+<!-- mail pages are added here by app.js, one per connected account -->
+</div>
+
+<!-- ===== Bottom bar ===== -->
+<footer id="bar" class="glass">
+  <nav id="tabs"></nav>
+  <span class="spacer"></span>
+  <span class="chip" id="chip-mic"><i class="dot"></i>Mic</span>
+  <span class="chip" id="chip-spk"><i class="dot"></i>Vol</span>
+  <span class="chip" id="chip-pi">Pi --</span>
+  <button class="btn" id="settings-btn" aria-label="Brightness and theme">&#9788;</button>
+</footer>
+<div id="settings" class="glass">
+  <span class="s-lbl">Brightness</span>
+  <button class="btn" id="dim-down" aria-label="Dimmer">−</button>
+  <span class="chip" id="bright-val">100%</span>
+  <button class="btn" id="dim-up" aria-label="Brighter">+</button>
+  <button class="btn wide" id="mode-btn">Auto</button>
+</div>
+
+<div id="toasts"></div>
+<div id="dimmer"></div>
+
+<script src="astro.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

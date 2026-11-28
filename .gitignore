@@ -1,0 +1,35 @@
+# secrets and per-machine config
+.env
+*.env
+!.env.example
+deploy.config.ps1
+mac/data/
+pi/dashboard/prefs.json
+credentials.json
+token*.json
+ms_client_id.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# models and voices (downloaded by install.sh)
+mac/voices/
+*.onnx
+*.onnx.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 3D printing: the base case is MakerWorld's, not ours (see hardware/case/README.md)
+hardware/case/body.stl
+*.gcode
+*.3mf

@@ -1,0 +1,7 @@
+numpy
+scipy
+scikit-learn
+onnxruntime
+tqdm
+requests
+sounddevice
